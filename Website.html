@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetPal - One App for All Pet Needs</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Navigation */
+        nav {
+            background-color: #4CAF50;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: opacity 0.3s;
+        }
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(76, 175, 80, 0.8), rgba(76, 175, 80, 0.9)), url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        .btn {
+            display: inline-block;
+            background-color: white;
+            color: #4CAF50;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .btn:hover {
+            background-color: #f1f1f1;
+            color: #388E3C;
+        }
+        /* Features Section */
+        .features {
+            padding: 4rem 0;
+            text-align: center;
+        }
+        .features h2 {
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            color: #2E7D32;
+        }
+        .feature-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .card i {
+            font-size: 3rem;
+            color: #4CAF50;
+            margin-bottom: 1.5rem;
+        }
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #2E7D32;
+        }
+        /* Pricing Section */
+        .pricing {
+            background-color: #f0f7f0;
+            padding: 4rem 0;
+            text-align: center;
+        }
+        .pricing h2 {
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            color: #2E7D32;
+        }
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .pricing-card {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .pricing-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #2E7D32;
+        }
+        .price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            color: #4CAF50;
+        }
+        .pricing-card ul {
+            list-style: none;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+        .pricing-card li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+        .pricing-card li:before {
+            content: "✓";
+            color: #4CAF50;
+            margin-right: 0.5rem;
+            font-weight: bold;
+        }
+        /* Testimonials */
+        .testimonials {
+            padding: 4rem 0;
+            text-align: center;
+        }
+        .testimonials h2 {
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            color: #2E7D32;
+        }
+        .testimonial-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .testimonial-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            font-style: italic;
+        }
+        .testimonial-card p {
+            margin-bottom: 1rem;
+        }
+        .testimonial-card .author {
+            font-style: normal;
+            font-weight: bold;
+            color: #2E7D32;
+        }
+        /* Footer */
+        footer {
+            background-color: #2E7D32;
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+        .footer-links li {
+            margin: 0 1rem;
+        }
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+        }
+        .social-links {
+            margin: 1.5rem 0;
+        }
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 0.8rem;
+            transition: opacity 0.3s;
+        }
+        .social-links a:hover {
+            opacity: 0.8;
+        }
+        /* Product Page Specific */
+        .product {
+            padding: 4rem 0;
+        }
+        .product h2 {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: #2E7D32;
+            text-align: center;
+        }
+        .product-section {
+            margin-bottom: 3rem;
+        }
+        .product-section h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #4CAF50;
+        }
+        .product-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        /* Contact Page Specific */
+        .contact {
+            padding: 4rem 0;
+        }
+        .contact h2 {
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            color: #2E7D32;
+            text-align: center;
+        }
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #4CAF50;
+        }
+        .contact-info p {
+            margin-bottom: 1rem;
+        }
+        .contact-form {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        .submit-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .submit-btn:hover {
+            background-color: #388E3C;
+        }
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .nav-container {
+                flex-direction: column;
+            }
+            .nav-links {
+                margin-top: 1rem;
+            }
+            .nav-links li {
+                margin: 0 0.8rem;
+            }
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">PetPal</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="product.html">Our Product</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Page Content -->
+    <div id="home-page">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>ONE APP FOR ALL PET NEEDS</h1>
+                <p>PetPal connects Hong Kong pet owners with vets, trainers, and a trusted community. From lost pet searches to vaccine reminders, we’ve got your furry friend covered.</p>
+                <a href="product.html" class="btn">Learn More</a>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="container">
+                <h2>Key Features</h2>
+                <div class="feature-cards">
+                    <div class="card">
+                        <i class="fas fa-search"></i>
+                        <h3>AI Lost Pet Search</h3>
+                        <p>Upload a photo and get a match in 10 seconds with our advanced AI technology.</p>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>GPS Vet Locator</h3>
+                        <p>Find and book trusted vets in Hong Kong in just 30 seconds.</p>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-notes-medical"></i>
+                        <h3>Health Records & Reminders</h3>
+                        <p>Track your pet’s health history and get auto-reminders for vaccines.</p>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-comments"></i>
+                        <h3>Community Forum</h3>
+                        <p>Get trusted advice from fellow pet owners and experts.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section class="pricing">
+            <div class="container">
+                <h2>Simple Pricing</h2>
+                <div class="pricing-cards">
+                    <div class="pricing-card">
+                        <h3>Free Plan</h3>
+                        <div class="price">$0 <span style="font-size: 1rem; font-weight: normal;">forever</span></div>
+                        <ul>
+                            <li>GPS Vet Finder</li>
+                            <li>Basic Health Log</li>
+                            <li>Community Access</li>
+                        </ul>
+                        <a href="#" class="btn">Get Started</a>
+                    </div>
+                    <div class="pricing-card" style="border: 2px solid #4CAF50;">
+                        <h3>Premium Plan</h3>
+                        <div class="price">HK$38 <span style="font-size: 1rem; font-weight: normal;">/ month</span></div>
+                        <ul>
+                            <li>AI Lost Pet Pro</li>
+                            <li>Full Health AI</li>
+                            <li>Priority Support</li>
+                            <li>Ad-Free Experience</li>
+                        </ul>
+                        <a href="#" class="btn" style="background-color: #4CAF50; color: white;">Upgrade Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials">
+            <div class="container">
+                <h2>What Pet Owners Say</h2>
+                <div class="testimonial-cards">
+                    <div class="testimonial-card">
+                        <p>"My dog went missing near the park. Uploaded a photo - found in 8 hours. I cried. Thank you, PetPal."</p>
+                        <div class="author">Sarah L. - Shiba Inu Owner</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"Finally, one app for vet booking, vaccines, and forums. No more 5 apps. Clean design too."</p>
+                        <div class="author">David C. - Cat Parent</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"Vet locator is FAST. Showed 3 clinics within 1km, booked same-day. GPS is spot-on."</p>
+                        <div class="author">Jason K. - Golden Retriever Dad</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <ul class="footer-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="product.html">Our Product</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p>© 2025 PetPal Team | City University of Hong Kong | All Rights Reserved</p>
+            <p>Email: petpal@cityu.edu.hk | Phone: (+852) 2345 3526</p>
+        </div>
+    </footer>
+
+    <!-- Product Page (Hidden by default, shown when navigating) -->
+    <script>
+        // This script handles navigation between pages (simplified single-page navigation)
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-links a');
+            const homePage = document.getElementById('home-page');
+            const productPage = document.getElementById('product-page');
+            const contactPage = document.getElementById('contact-page');
+
+            // Hide all pages except home by default
+            if (productPage) productPage.style.display = 'none';
+            if (contactPage) contactPage.style.display = 'none';
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = this.getAttribute('href');
+
+                    // Hide all pages
+                    homePage.style.display = 'none';
+                    if (productPage) productPage.style.display = 'none';
+                    if (contactPage) contactPage.style.display = 'none';
+
+                    // Show target page
+                    if (target === 'index.html') {
+                        homePage.style.display = 'block';
+                    } else if (target === 'product.html' && productPage) {
+                        productPage.style.display = 'block';
+                    } else if (target === 'contact.html' && contactPage) {
+                        contactPage.style.display = 'block';
+                    }
+
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
